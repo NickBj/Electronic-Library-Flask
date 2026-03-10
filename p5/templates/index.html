@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block head %}
+
+<title>Index</title>
+
+{% endblock %}
+
+{% block body %}
+
+<div class="container mx-auto mt-3 d-flex gap-2">
+    {% if books|length <= 0 %}
+    
+        <div class="d-flex justify-content-center">
+            <div class="px-3 py-1 text-white border-dark border text-center rounded bg-secondary h3">No books found</div>
+        </div>
+
+    {% else %}
+
+        {% for book in books %}
+
+            <div class="card" style="width: 18rem;">
+                <img class="card-img-top" src="data:image/jpeg;base64,{{ book.cover_base64 }}" alt="Card image cap">
+                <div class="card-body">
+                    <h5 class="card-title">{{ book.title }}</h5>
+                    <p class="card-text">Author: {{ book.author }}</p>
+
+                    {% if current_user.id == book.user_id %}
+                        <div class="d-flex gap-2">
+                            <a href="/book/update/{{ book.id }}" class="btn btn-warning">Update</a>
+                            <a href="/book/delete/{{ book.id }}" class="btn btn-danger">Delete</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+</div>
+
+{% endblock %}

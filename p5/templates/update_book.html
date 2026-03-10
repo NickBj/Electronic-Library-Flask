@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block head %}
+
+<title>Update book</title>
+
+{% endblock %}
+
+{% block body %}
+
+<div class="d-flex justify-content-center align-items-center mt-3">
+    <div class="container mx-auto my-auto border border-dark rounded bg-secondary w-25 p-4">
+        <h1 class="text-center text-white">Update book</h1>
+        <form enctype="multipart/form-data" class="d-flex flex-column gap-2" method="post" action="/book/update/{{ book.id }}">
+
+            {{ form.csrf_token }}
+
+            <div class="form-group">
+                <label class="form-label text-white" for="title">Title</label>
+                {{ form.title(class="form-control", id="title", placeholder="Enter title", value=book.title) }}
+            </div>
+            <div class="form-group">
+                <label class="form-label text-white" for="author">Author</label>
+                {{ form.author(class="form-control", id="author", placeholder="Enter author", value=book.author) }}
+            </div>
+            <div class="form-group">
+                <label class="form-label text-white" for="cover">Cover</label>
+                {{ form.cover(class="form-control", id="cover", placeholder="Cover file") }}
+            </div>
+            <button type="submit" class="btn btn-primary ms-auto">Submit</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

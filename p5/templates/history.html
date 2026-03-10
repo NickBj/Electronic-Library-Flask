@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block head %}
+
+<title>Index</title>
+
+{% endblock %}
+
+{% block body %}
+
+    <div class="mt-3 ms-3">
+        <h1>Історія відвідування</h1>
+        <ul>
+            {% for path in history %}
+                <li><a class="text-white" href="{{ path }}">{{ path }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+
+{% endblock %}
